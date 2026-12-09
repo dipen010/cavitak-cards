@@ -285,14 +285,6 @@ fieldset+fieldset{margin-top:16px}
       </div>
 </section>
 
-<section class="sec" aria-labelledby="bH">
-  <h2 id="bH">What we can help you with</h2>
-  <div class="brands">
-    <div class="br"><svg class="art" viewBox="0 0 74 60" aria-hidden="true"><rect x="2" y="4" width="70" height="40" rx="4" fill="none" stroke="#46d3e6" stroke-width="2"/><g id="pxg"></g><rect x="30" y="46" width="14" height="8" fill="#46d3e6" opacity=".6"/></svg><b>LED &amp; video walls</b><small>Displays, signage and control rooms</small></div>
-    <div class="br"><svg class="art" viewBox="0 0 74 60" aria-hidden="true"><rect x="2" y="8" width="16" height="12" rx="2" fill="#e0bd7e"/><rect x="2" y="38" width="16" height="12" rx="2" fill="#e0bd7e"/><rect x="28" y="20" width="18" height="18" rx="3" fill="none" stroke="#e0bd7e" stroke-width="2"/><path class="flow" d="M18 14h10v10M18 44h10V34M46 29h10" stroke="#e0bd7e" stroke-width="2" fill="none"/><rect x="56" y="18" width="16" height="22" rx="2" fill="none" stroke="#e0bd7e" stroke-width="2"/></svg><b>Signal &amp; processing</b><small>Switching, distribution and video processing</small></div>
-    <div class="br"><svg class="art" viewBox="0 0 74 60" aria-hidden="true"><g class="spin"><circle cx="37" cy="30" r="22" fill="none" stroke="#7be0a0" stroke-width="2" stroke-dasharray="10 6"/><circle cx="37" cy="30" r="12" fill="none" stroke="#7be0a0" stroke-width="2"/></g><circle cx="37" cy="30" r="4" fill="#7be0a0"/></svg><b>Audio &amp; collaboration</b><small>Meeting rooms, sound and experience centres</small></div>
-  </div>
-</section>
 
 <style>
 .share{border-radius:20px;padding:20px;background:linear-gradient(160deg,var(--navy),#0a1430);color:#fff;position:relative;overflow:hidden}
@@ -571,7 +563,7 @@ document.addEventListener("click", async e => {
 /* LED tile pixels */
 let px = "";
 for (let y = 0; y < 4; y++) for (let x = 0; x < 8; x++) px += `<rect class="px" x="${7 + x * 8}" y="${9 + y * 8}" width="6" height="6" rx="1" fill="#46d3e6" style="animation-delay:${((x * 3 + y * 5) % 12) * 0.2}s"/>`;
-$("pxg").innerHTML = px;
+if ($("pxg")) $("pxg").innerHTML = px;
 
 /* ripple on dock buttons */
 document.querySelectorAll(".act").forEach(a => a.addEventListener("pointerdown", e => {
